@@ -12,8 +12,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sa
 .page{max-width:760px;margin:auto;padding:30px 17px 100px}
 .meta{display:flex;justify-content:space-between;color:#777;font-size:11px;letter-spacing:.12em;margin-bottom:28px}
 h1{font-size:clamp(36px,10vw,68px);letter-spacing:-.06em;margin:0 0 8px;font-weight:750}
-.intro{color:#888;font-size:13px;margin-bottom:30px}
+.intro{color:#888;font-size:13px;margin-bottom:18px}
+.letter-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.letter-tab{border:1px solid #303030;border-radius:999px;padding:8px 12px;background:transparent;color:#aaa;font-size:12px;font-weight:600;cursor:pointer}
+.letter-tab.active{background:#f5f5f5;color:#111;border-color:#f5f5f5}
 .letter{width:100%;display:block;border-radius:2px;box-shadow:0 25px 80px #000}
+.letter-view[hidden]{display:none}
+.written-letter{padding:clamp(24px,7vw,48px) clamp(20px,7vw,56px);background:#151515;border:1px solid #2a2a2a;border-radius:2px;box-shadow:0 25px 80px #000}
+.written-letter h2{font-size:clamp(28px,8vw,48px);letter-spacing:-.05em;margin:0 0 10px}
+.subtitle{color:#888;font-size:13px;line-height:1.65;margin:0 0 34px}
+.letter-body{color:#e7e7e7;font-size:clamp(15px,4.2vw,17px);line-height:1.95;word-break:keep-all}
+.letter-body p{margin:0 0 1.55em}
+.letter-body p:last-child{margin-bottom:0}
 .player{
  position:sticky;bottom:15px;margin-top:30px;padding:13px 14px;
  display:flex;align-items:center;gap:13px;border:1px solid #282828;
@@ -34,7 +44,40 @@ button{border:0;border-radius:999px;padding:10px 14px;font-weight:700;background
   <div class="meta"><span>PERSONAL LETTER</span><span>09 · 2026</span></div>
   <h1>To 하늘.</h1>
   <div class="intro">Good morning!</div>
-  <img class="letter" src="letter.jpeg" alt="하늘에게 보내는 편지">
+
+  <nav class="letter-nav" aria-label="편지 선택">
+    <button class="letter-tab active" type="button" data-letter="morning">Good morning!</button>
+    <button class="letter-tab" type="button" data-letter="reflection">반성문</button>
+  </nav>
+
+  <section class="letter-view" id="morning" aria-label="Good morning! 편지">
+    <img class="letter" src="letter.jpeg" alt="하늘에게 보내는 편지">
+  </section>
+
+  <section class="letter-view" id="reflection" aria-label="반성문" hidden>
+    <article class="written-letter">
+      <h2>반성문</h2>
+      <p class="subtitle">(뭔가 반성문이라고 하니까 어린 시절을 떠올리게 되네요. )</p>
+      <div class="letter-body">
+        <p>안녕 자기야. 어제 못잔 만큼 오늘은 푹 잘자고 기분좋게 가족들이랑 놀기바래요.<br>하루종일 연락 제대로 못하다가 드디어 하게 되었는데 뭔가 내 잘못때문에 우리의 행복한 시간을 망친거 같아서, 자기한테 미안하고, 우리 관계한테도 미안하다고 생각이 드는 밤이네요.<br>정말 이런식으로는 편지든 뭐든 쓰기 싫은데 서투른 부분이 많다보니 좀 쓰게 되는거 같아요.</p>
+
+        <p>저는 하늘이라는 사람을 정말 사랑하고, 의지하고, 좋아하는데.<br>그 어느때보다 이 관계가 영원하길 행복하길 바라면서 정말 바보같은 실수들을 많이하네요.<br>사랑에 관해서는 그 누구보다도 바보인거 같아요.<br>다시 한번, 제 바보같았던 언행들에 대해 사과할게요. 미안해요.</p>
+
+        <p>제 말의 의도가 그렇듯 아니든 그건 제가 신경써서 자기에게 제 의도를 전달했어야했는데. 그러지 못해서 어떻게 개선하면 좋을지 고민이 깊어지는거 같아요.</p>
+
+        <p>특히나 자기에게 상처를 주거나 서운하게 하는것들이 여태껏 말투적인 것이나 너무 차가운 발언들이 많으니까요.</p>
+
+        <p>이런 서투른 나인데도 그 날선 말들의 의도를 이해주려고 하고, 언제나 말을 예쁘게 정리해서 해줘서 고마워요. 오늘도 저번에도, 언제나.<br>이런 자기들의 모습들 덕분에 문제점을 발견할때도 많고 더 좋은 사람, 더 좋은 하늘이의 남자친구가 될수 있겠구나 싶을때가 많으니까요. 본 받을게요.</p>
+
+        <p>너무나 사랑하는데. 말로 표현 다 못할정도로 좋아하는데. 더 완벽한 내가 원하는 남자친구의 모습으로 당신 곁에 있고 싶은데. 내 스스로에게도 아직 더 노력해야겠구나, 모자르구나 느끼게 되네요. 계속해서 나아질게요.</p>
+
+        <p>사랑을 처음해보는 서툰 저를 늘 이해해주려고 예뻐해주고 사랑해줘서 다시한번 고마워요.<br>이제 더욱 서로 맞춰 나가고, 삐걱되는 일도 올수도 있겠지만, 우리 서로 노력하며 계속 미래를 그려나가요.</p>
+
+        <p>제가 더 노력할게요. 사랑해 자기야 &lt;3<br>(오늘도 기분좋게 가족들이랑 놀아 ㅎ 일어나서 연락할게)</p>
+      </div>
+    </article>
+  </section>
+
   <div class="player">
     <div class="disc"></div>
     <div class="info">
@@ -56,6 +99,14 @@ btn.onclick=async()=>{
 };
 // Try autoplay; browsers may block it. If blocked, the page still opens normally.
 window.addEventListener('load', async()=>{try{await audio.play();btn.textContent='❚❚ 일시정지'}catch(e){}});
+
+const tabs=document.querySelectorAll('.letter-tab');
+const letters=document.querySelectorAll('.letter-view');
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  const selected=tab.dataset.letter;
+  tabs.forEach(item=>item.classList.toggle('active',item===tab));
+  letters.forEach(letter=>letter.hidden=letter.id!==selected);
+}));
 </script>
 </body>
 </html>
